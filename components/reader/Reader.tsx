@@ -116,7 +116,7 @@ export function Reader({
   useEffect(() => {
     if (nextChapter && pageIndex >= pages.length - 3) {
       router.prefetch(
-        `/read/${encodeURIComponent(mangaId)}/${encodeURIComponent(nextChapter.id)}`
+        `/read/${mangaId}?c=${encodeURIComponent(nextChapter.id)}`
       );
     }
   }, [pageIndex, pages.length, nextChapter, mangaId, router]);
@@ -446,7 +446,7 @@ export function Reader({
               <div className="flex justify-between px-4 pb-2.5 text-[11px] text-white/40">
                 {prevChapter ? (
                   <Link
-                    href={`/read/${encodeURIComponent(mangaId)}/${encodeURIComponent(prevChapter.id)}`}
+                    href={`/read/${mangaId}?c=${encodeURIComponent(prevChapter.id)}`}
                     className="hover:text-white/80 transition-colors"
                   >
                     ← Ch. {prevChapter.chapterNumber ?? "prev"}
@@ -456,7 +456,7 @@ export function Reader({
                 )}
                 {nextChapter ? (
                   <Link
-                    href={`/read/${encodeURIComponent(mangaId)}/${encodeURIComponent(nextChapter.id)}`}
+                    href={`/read/${mangaId}?c=${encodeURIComponent(nextChapter.id)}`}
                     className="hover:text-white/80 transition-colors"
                   >
                     Ch. {nextChapter.chapterNumber ?? "next"} →
@@ -570,7 +570,7 @@ function ChapterFooterNav({
     <div className="py-8 flex gap-3 flex-wrap justify-center">
       {prevChapter && (
         <Link
-          href={`/read/${encodeURIComponent(mangaId)}/${encodeURIComponent(prevChapter.id)}`}
+          href={`/read/${mangaId}?c=${encodeURIComponent(prevChapter.id)}`}
           className="btn-tomo text-white border-white/30 hover:bg-white hover:text-black"
         >
           ← Ch. {prevChapter.chapterNumber ?? "Previous"}
@@ -578,7 +578,7 @@ function ChapterFooterNav({
       )}
       {nextChapter && (
         <Link
-          href={`/read/${encodeURIComponent(mangaId)}/${encodeURIComponent(nextChapter.id)}`}
+          href={`/read/${mangaId}?c=${encodeURIComponent(nextChapter.id)}`}
           className="btn-tomo text-white border-white/30 hover:bg-white hover:text-black"
         >
           Ch. {nextChapter.chapterNumber ?? "Next"} →

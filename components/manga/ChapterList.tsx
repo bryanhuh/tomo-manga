@@ -34,7 +34,7 @@ export function ChapterList({ mangaId, chapters, readChapterIds }: Props) {
           return (
             <Link
               key={ch.id}
-              href={`/read/${encodeURIComponent(mangaId)}/${encodeURIComponent(ch.id)}`}
+              href={`/read/${mangaId}?c=${encodeURIComponent(ch.id)}`}
               className="flex items-center justify-between py-3 group hover:bg-mute/50 -mx-4 px-4 transition-colors"
             >
               <div className="flex items-center gap-3">
