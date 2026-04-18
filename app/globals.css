@@ -13,7 +13,66 @@
 
     --reader-bg: #000000;
     --reader-fg: #EDEDED;
+  }
 
+  [data-theme="ink"] {
+    --ink: #EDEDED;
+    --paper: #111111;
+    --mute: #1E1E1E;
+    --mute-ink: #888888;
+    --rule: #EDEDED;
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --border: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --secondary: var(--mute);
+    --secondary-foreground: var(--ink);
+    --muted: var(--mute);
+    --muted-foreground: var(--mute-ink);
+  }
+
+  [data-theme="sepia"] {
+    --ink: #3D2B1F;
+    --paper: #F4ECD8;
+    --mute: #E8D5B7;
+    --mute-ink: #8B6E5A;
+    --rule: #3D2B1F;
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --border: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --secondary: var(--mute);
+    --secondary-foreground: var(--ink);
+    --muted: var(--mute);
+    --muted-foreground: var(--mute-ink);
+  }
+
+  [data-theme="oled"] {
+    --ink: #FFFFFF;
+    --paper: #000000;
+    --mute: #0A0A0A;
+    --mute-ink: #666666;
+    --rule: #333333;
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --border: var(--ink);
+    --card: var(--paper);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --secondary: var(--mute);
+    --secondary-foreground: var(--ink);
+    --muted: var(--mute);
+    --muted-foreground: var(--mute-ink);
+  }
+
+  :root {
     --background: var(--paper);
     --foreground: var(--ink);
     --border: var(--ink);
