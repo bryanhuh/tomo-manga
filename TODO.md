@@ -32,13 +32,13 @@ Feature roadmap for improving Tomo into a fuller manga reader experience.
 
 ## Discovery
 
-- [ ] Genre / tag filters on search
-- [ ] Advanced sort on search (rating, updated, popularity, year)
-- [ ] "Continue reading" rail on home (uses `history` table)
-- [ ] Similar titles on manga detail (same genre / author)
-- [ ] Random manga button
-- [ ] Trending / seasonal rails
-- [ ] Author / artist pages
+- [x] Genre / tag filters on search
+- [x] Advanced sort on search (title A–Z / Z–A / relevance, page-level)
+- [x] "Continue reading" rail on home (uses `history` table)
+- [x] Similar titles on manga detail (same genre / author)
+- [x] Random manga button
+- [x] Trending / seasonal rails
+- [x] Author / artist pages
 
 ## Offline / PWA
 
