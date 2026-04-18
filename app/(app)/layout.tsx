@@ -1,4 +1,5 @@
 import { Nav } from "@/components/Nav";
+import { Toaster } from "@/components/ui/Toaster";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <span className="text-[11px] text-mute-ink uppercase tracking-wider">Personal reader</span>
         </div>
       </footer>
+      <Toaster />
     </div>
   );
 }
