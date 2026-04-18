@@ -117,7 +117,19 @@ export default async function MangaPage({ params }: Props) {
             {manga.status && <p className="eyebrow mb-2">{manga.status}</p>}
             <h1 className="heading-1 font-display mb-2">{manga.title}</h1>
             {manga.authors?.length && (
-              <p className="text-mute-ink text-sm">{manga.authors.join(", ")}</p>
+              <p className="text-mute-ink text-sm">
+                {manga.authors.map((a, i) => (
+                  <span key={a}>
+                    {i > 0 && ", "}
+                    <Link
+                      href={`/author/${encodeURIComponent(a)}`}
+                      className="hover:text-ink transition-colors"
+                    >
+                      {a}
+                    </Link>
+                  </span>
+                ))}
+              </p>
             )}
             {manga.genres?.length && (
               <div className="flex flex-wrap gap-2 mt-4">
