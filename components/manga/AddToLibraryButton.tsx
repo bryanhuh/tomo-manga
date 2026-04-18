@@ -8,10 +8,11 @@ interface Props {
   mangaId: string;
   title: string;
   coverUrl?: string;
+  totalChapters?: number;
   initialInLibrary: boolean;
 }
 
-export function AddToLibraryButton({ mangaId, title, coverUrl, initialInLibrary }: Props) {
+export function AddToLibraryButton({ mangaId, title, coverUrl, totalChapters, initialInLibrary }: Props) {
   const [inLibrary, setInLibrary] = useState(initialInLibrary);
   const [loading, setLoading] = useState(false);
 
@@ -29,7 +30,7 @@ export function AddToLibraryButton({ mangaId, title, coverUrl, initialInLibrary 
         await fetch("/api/library", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mangaId, title, coverUrl }),
+          body: JSON.stringify({ mangaId, title, coverUrl, totalChapters }),
         });
         setInLibrary(true);
       }

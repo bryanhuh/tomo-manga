@@ -39,6 +39,8 @@ export default async function MangaPage({ params }: Props) {
   let inLibrary = false;
   let readChapterIds = new Set<string>();
 
+  const totalChapters = manga.chapters?.length ?? 0;
+
   if (session?.user?.id) {
     const [libEntry] = await db
       .select({ mangaId: library.mangaId })
@@ -46,6 +48,14 @@ export default async function MangaPage({ params }: Props) {
       .where(and(eq(library.userId, session.user.id), eq(library.mangaId, decodedId)))
       .limit(1);
     inLibrary = !!libEntry;
+
+    // Keep totalChapters fresh in library entry (fire-and-forget)
+    if (inLibrary && totalChapters > 0) {
+      db.update(library)
+        .set({ totalChapters, updatedAt: new Date() })
+        .where(and(eq(library.userId, session.user.id), eq(library.mangaId, decodedId)))
+        .catch(() => {});
+    }
 
     const historyRows = await db
       .select({ chapterId: readingHistory.chapterId })
@@ -95,6 +105,7 @@ export default async function MangaPage({ params }: Props) {
               mangaId={decodedId}
               title={manga.title}
               coverUrl={manga.image}
+              totalChapters={totalChapters}
               initialInLibrary={inLibrary}
             />
           </div>
