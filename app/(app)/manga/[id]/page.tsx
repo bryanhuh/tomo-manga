@@ -122,7 +122,13 @@ export default async function MangaPage({ params }: Props) {
             {manga.genres?.length && (
               <div className="flex flex-wrap gap-2 mt-4">
                 {manga.genres.map((g) => (
-                  <span key={g} className="caption border border-mute-ink px-2 py-0.5">{g}</span>
+                  <Link
+                    key={g}
+                    href={`/search?genre=${encodeURIComponent(g)}`}
+                    className="caption border border-mute-ink px-2 py-0.5 hover:border-ink hover:text-ink transition-colors"
+                  >
+                    {g}
+                  </Link>
                 ))}
               </div>
             )}
