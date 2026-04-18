@@ -72,6 +72,27 @@ interface AniListMangaResult {
   status?: string;
 }
 
+export async function getSeasonalManga(): Promise<MangaResult[]> {
+  return cached(
+    async () => {
+      const data = await get<{ results: AniListMangaResult[] }>(
+        "/meta/anilist-manga/seasonal?perPage=20",
+        3600
+      );
+      return data.results.map((m) => ({
+        id: `__anilist__${m.id}`,
+        title: m.title.english ?? m.title.romaji ?? "Unknown",
+        image: m.image,
+        description: m.description,
+        genres: m.genres,
+        status: m.status,
+      }));
+    },
+    "consumet:seasonal",
+    3600
+  );
+}
+
 export async function getTrendingManga(): Promise<MangaResult[]> {
   return cached(
     async () => {
