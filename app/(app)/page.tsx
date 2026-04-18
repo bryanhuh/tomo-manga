@@ -13,11 +13,7 @@ export default async function HomePage() {
   let popular: MangaResult[] = [];
 
   try {
-    [trending, popular] = await Promise.all([
-      getTrendingManga(),
-      getPopularManga(),
-    ]);
-    // proxy images + bake search href for AniList trending items (no mangapill ID)
+    [trending, popular] = await Promise.all([getTrendingManga(), getPopularManga()]);
     trending = trending.map((m) => ({
       ...m,
       image: proxyImg(m.image),
@@ -25,18 +21,16 @@ export default async function HomePage() {
     }));
     popular = popular.map((m) => ({ ...m, image: proxyImg(m.image) }));
   } catch {
-    // Consumet not reachable
+    // Consumet unreachable
   }
 
   const today = new Date()
     .toLocaleDateString("en-US", { day: "2-digit", month: "long", year: "numeric" })
     .toUpperCase();
 
-  const connected = trending.length > 0 || popular.length > 0;
-
   return (
     <div className="tomo-container py-10 space-y-16">
-      {/* Editorial hero */}
+      {/* Hero */}
       <section>
         <div className="border-t border-ink pt-6">
           <p className="eyebrow mb-3">{today}</p>
@@ -52,13 +46,13 @@ export default async function HomePage() {
           <div className="mt-8 py-12 border border-mute flex flex-col items-center justify-center gap-3 text-center">
             <p className="heading-2 font-display">Consumet not connected</p>
             <p className="text-mute-ink text-sm max-w-md">
-              Start your Consumet instance and set <code className="text-ink">CONSUMET_API_URL</code> in <code className="text-ink">.env.local</code>.
+              Set <code className="text-ink">CONSUMET_API_URL</code> in <code className="text-ink">.env.local</code>.
             </p>
           </div>
         )}
       </section>
 
-      {/* Popular */}
+      {/* Popular — MangaPill IDs, links directly to /manga/[id] */}
       {popular.length > 0 && (
         <section>
           <SectionHeader
@@ -66,27 +60,13 @@ export default async function HomePage() {
             title="Popular Manga"
             ruleAbove
             action={
-              <Link href="/search?q=manga" className="eyebrow hover:text-ink transition-colors">
-                Browse all →
+              <Link href="/search?q=popular" className="eyebrow hover:text-ink transition-colors">
+                Search →
               </Link>
             }
           />
           <div className="mt-6">
             <MangaGrid manga={popular} priorityCount={6} />
-          </div>
-        </section>
-      )}
-
-      {/* Trending (grid) */}
-      {trending.length > 0 && (
-        <section>
-          <SectionHeader
-            eyebrow="On AniList right now"
-            title="Trending"
-            ruleAbove
-          />
-          <div className="mt-6">
-            <MangaGrid manga={trending.slice(0, 12)} priorityCount={0} />
           </div>
         </section>
       )}
