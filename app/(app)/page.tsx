@@ -1,4 +1,4 @@
-import { getTrendingManga, getPopularManga } from "@/lib/consumet/client";
+import { getTrendingManga, getPopularManga, getSeasonalManga } from "@/lib/consumet/client";
 import { proxyImg } from "@/lib/image-proxy";
 import { SectionHeader } from "@/components/manga/SectionHeader";
 import { MangaCarousel } from "@/components/manga/MangaCarousel";
@@ -14,15 +14,25 @@ export const revalidate = 3600;
 export default async function HomePage() {
   let trending: MangaResult[] = [];
   let popular: MangaResult[] = [];
+  let seasonal: MangaResult[] = [];
 
   try {
-    [trending, popular] = await Promise.all([getTrendingManga(), getPopularManga()]);
+    [trending, popular, seasonal] = await Promise.all([
+      getTrendingManga(),
+      getPopularManga(),
+      getSeasonalManga().catch(() => [] as MangaResult[]),
+    ]);
     trending = trending.map((m) => ({
       ...m,
       image: proxyImg(m.image),
       href: `/search?q=${encodeURIComponent(m.title)}`,
     }));
     popular = popular.map((m) => ({ ...m, image: proxyImg(m.image) }));
+    seasonal = seasonal.map((m) => ({
+      ...m,
+      image: proxyImg(m.image),
+      href: `/search?q=${encodeURIComponent(m.title)}`,
+    }));
   } catch {
     // Consumet unreachable
   }
@@ -104,6 +114,20 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+
+      {/* Seasonal */}
+      {seasonal.length > 0 && (
+        <section>
+          <SectionHeader
+            eyebrow="This season"
+            title="Seasonal Manga"
+            ruleAbove
+          />
+          <div className="mt-6">
+            <MangaCarousel items={seasonal} />
+          </div>
+        </section>
+      )}
 
       {/* Popular — MangaPill IDs, links directly to /manga/[id] */}
       {popular.length > 0 && (
