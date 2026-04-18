@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import { authConfig } from "./config";
 
 // DB is imported inside callbacks to stay lazy (avoids build-time DATABASE_URL requirement)
 async function findOrCreateGoogleUser(email: string, name: string | null, image: string | null) {
@@ -15,7 +16,7 @@ async function findOrCreateGoogleUser(email: string, name: string | null, image:
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  session: { strategy: "jwt" },
+  ...authConfig,
   providers: [
     ...(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
       ? [Google({ clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET })]
@@ -42,8 +43,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       },
     }),
   ],
-  pages: { signIn: "/login", error: "/login" },
   callbacks: {
+    ...authConfig.callbacks,
     async signIn({ user, account }) {
       if (account?.provider === "google" && user.email) {
         const dbUser = await findOrCreateGoogleUser(
@@ -54,14 +55,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         user.id = dbUser.id;
       }
       return true;
-    },
-    jwt({ token, user }) {
-      if (user?.id) token.id = user.id;
-      return token;
-    },
-    session({ session, token }) {
-      if (token.id) session.user.id = token.id as string;
-      return session;
     },
   },
 });
