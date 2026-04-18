@@ -93,7 +93,7 @@ export default async function MangaPage({ params }: Props) {
           <div className="relative aspect-[2/3] overflow-hidden bg-mute">
             {manga.image && (
               <Image
-                src={manga.image}
+                src={proxyImg(manga.image)}
                 alt={manga.title}
                 fill
                 className="object-cover"
@@ -106,14 +106,14 @@ export default async function MangaPage({ params }: Props) {
           <div className="mt-4 flex flex-col gap-2">
             {continueChapter ? (
               <Link
-                href={`/read/${encodeURIComponent(decodedId)}/${encodeURIComponent(continueChapter.id)}`}
+                href={`/read/${decodedId}?c=${encodeURIComponent(continueChapter.id)}`}
                 className="btn-tomo-filled text-center"
               >
                 Continue reading
               </Link>
             ) : firstChapter ? (
               <Link
-                href={`/read/${encodeURIComponent(decodedId)}/${encodeURIComponent(firstChapter.id)}`}
+                href={`/read/${decodedId}?c=${encodeURIComponent(firstChapter.id)}`}
                 className="btn-tomo-filled text-center"
               >
                 Start reading
