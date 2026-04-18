@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { toast } from "@/lib/toast-store";
 
 interface Props {
   mangaId: string;
@@ -26,6 +27,7 @@ export function AddToLibraryButton({ mangaId, title, coverUrl, totalChapters, in
           body: JSON.stringify({ mangaId }),
         });
         setInLibrary(false);
+        toast("Removed from library");
       } else {
         await fetch("/api/library", {
           method: "POST",
@@ -33,6 +35,7 @@ export function AddToLibraryButton({ mangaId, title, coverUrl, totalChapters, in
           body: JSON.stringify({ mangaId, title, coverUrl, totalChapters }),
         });
         setInLibrary(true);
+        toast("Added to library", "success");
       }
     } finally {
       setLoading(false);
