@@ -51,6 +51,18 @@ export async function getPopularManga(): Promise<MangaResult[]> {
   );
 }
 
+export async function browseByGenre(genre: string, page = 1): Promise<SearchResult> {
+  return cached(
+    () =>
+      get<SearchResult>(
+        `/manga/${PROVIDER}?genres=${encodeURIComponent(genre)}&page=${page}`,
+        600
+      ),
+    `consumet:genre:${genre}:${page}`,
+    600
+  );
+}
+
 interface AniListMangaResult {
   id: string;
   title: { english?: string; romaji?: string };
