@@ -64,8 +64,11 @@ export const library = pgTable(
     mangaId: text("manga_id").notNull(),
     title: text("title").notNull(),
     coverUrl: text("cover_url"),
-    status: text("status").default("reading"), // reading | completed | on_hold | dropped
+    // reading | completed | on_hold | dropped | plan_to_read
+    status: text("status").default("reading"),
+    totalChapters: integer("total_chapters"),
     addedAt: timestamp("added_at").defaultNow(),
+    updatedAt: timestamp("updated_at").defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.mangaId] })]
 );
