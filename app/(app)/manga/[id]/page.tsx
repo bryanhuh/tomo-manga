@@ -1,4 +1,4 @@
-import { getMangaInfo } from "@/lib/consumet/client";
+import { getMangaInfo, browseByGenre } from "@/lib/consumet/client";
 import { ChapterList } from "@/components/manga/ChapterList";
 import { AddToLibraryButton } from "@/components/manga/AddToLibraryButton";
 import { auth } from "@/lib/auth";
@@ -7,6 +7,9 @@ import { eq, and } from "drizzle-orm";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { proxyImg } from "@/lib/image-proxy";
+import { MangaCarousel } from "@/components/manga/MangaCarousel";
+import { SectionHeader } from "@/components/manga/SectionHeader";
 
 export const revalidate = 1800;
 
@@ -66,6 +69,21 @@ export default async function MangaPage({ params }: Props) {
 
   const firstChapter = manga.chapters?.[manga.chapters.length - 1];
   const continueChapter = manga.chapters?.find((ch) => readChapterIds.has(ch.id));
+
+  // Similar titles: fetch by first genre, exclude current manga
+  let similarItems: Awaited<ReturnType<typeof browseByGenre>>["results"] = [];
+  const firstGenre = manga.genres?.[0];
+  if (firstGenre) {
+    try {
+      const { results } = await browseByGenre(firstGenre);
+      similarItems = results
+        .filter((m) => m.id !== decodedId)
+        .slice(0, 12)
+        .map((m) => ({ ...m, image: proxyImg(m.image) }));
+    } catch {
+      // Non-critical — skip silently
+    }
+  }
 
   return (
     <div className="tomo-container py-10">
@@ -161,6 +179,29 @@ export default async function MangaPage({ params }: Props) {
           )}
         </div>
       </div>
+
+      {similarItems.length > 0 && (
+        <section className="mt-16">
+          <SectionHeader
+            eyebrow={firstGenre ?? "Similar"}
+            title="More Like This"
+            ruleAbove
+            action={
+              firstGenre ? (
+                <Link
+                  href={`/search?genre=${encodeURIComponent(firstGenre)}`}
+                  className="eyebrow hover:text-ink transition-colors"
+                >
+                  Browse genre →
+                </Link>
+              ) : undefined
+            }
+          />
+          <div className="mt-6">
+            <MangaCarousel items={similarItems} />
+          </div>
+        </section>
+      )}
     </div>
   );
 }
