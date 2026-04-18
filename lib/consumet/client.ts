@@ -3,6 +3,7 @@ import { cached } from "@/lib/cache";
 
 const BASE = process.env.CONSUMET_API_URL ?? "http://localhost:3000";
 const KEY = process.env.CONSUMET_API_KEY;
+const PROVIDER = "mangapill";
 
 async function get<T>(path: string): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -14,7 +15,7 @@ async function get<T>(path: string): Promise<T> {
 
 export async function searchManga(query: string, page = 1): Promise<SearchResult> {
   return cached(
-    () => get<SearchResult>(`/manga/weebcentral/${encodeURIComponent(query)}?page=${page}`),
+    () => get<SearchResult>(`/manga/${PROVIDER}/${encodeURIComponent(query)}?page=${page}`),
     `consumet:search:${query}:${page}`,
     300
   );
@@ -22,7 +23,7 @@ export async function searchManga(query: string, page = 1): Promise<SearchResult
 
 export async function getMangaInfo(id: string): Promise<MangaResult> {
   return cached(
-    () => get<MangaResult>(`/manga/weebcentral/info?id=${encodeURIComponent(id)}`),
+    () => get<MangaResult>(`/manga/${PROVIDER}/info?id=${encodeURIComponent(id)}`),
     `consumet:info:${id}`,
     1800
   );
@@ -30,7 +31,7 @@ export async function getMangaInfo(id: string): Promise<MangaResult> {
 
 export async function getChapterPages(chapterId: string): Promise<ChapterPage[]> {
   return cached(
-    () => get<ChapterPage[]>(`/manga/weebcentral/read?chapterId=${encodeURIComponent(chapterId)}`),
+    () => get<ChapterPage[]>(`/manga/${PROVIDER}/read?chapterId=${encodeURIComponent(chapterId)}`),
     `consumet:chapter:${chapterId}`,
     3600
   );
@@ -38,8 +39,46 @@ export async function getChapterPages(chapterId: string): Promise<ChapterPage[]>
 
 export async function getLatestManga(page = 1): Promise<SearchResult> {
   return cached(
-    () => get<SearchResult>(`/manga/weebcentral/latest-updates?page=${page}`),
+    () => get<SearchResult>(`/manga/${PROVIDER}/latest-updates?page=${page}`),
     `consumet:latest:${page}`,
     900
+  );
+}
+
+interface AniListMangaResult {
+  id: string;
+  title: { english?: string; romaji?: string };
+  image: string;
+  description?: string;
+  genres?: string[];
+  status?: string;
+}
+
+export async function getTrendingManga(): Promise<MangaResult[]> {
+  return cached(
+    async () => {
+      const data = await get<{ results: AniListMangaResult[] }>("/meta/anilist-manga/trending?perPage=20");
+      return data.results.map((m) => ({
+        id: `__anilist__${m.id}`,
+        title: m.title.english ?? m.title.romaji ?? "Unknown",
+        image: m.image,
+        description: m.description,
+        genres: m.genres,
+        status: m.status,
+      }));
+    },
+    "consumet:trending",
+    3600
+  );
+}
+
+export async function getPopularManga(): Promise<MangaResult[]> {
+  return cached(
+    async () => {
+      const data = await get<SearchResult>(`/manga/${PROVIDER}/popular`);
+      return data.results ?? [];
+    },
+    "consumet:popular",
+    3600
   );
 }

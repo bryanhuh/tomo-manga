@@ -7,12 +7,14 @@ interface Props {
   manga: MangaResult;
   priority?: boolean;
   className?: string;
+  href?: string;
 }
 
-export function MangaTile({ manga, priority, className }: Props) {
+export function MangaTile({ manga, priority, className, href }: Props) {
+  const resolvedHref = href ?? `/manga/${encodeURIComponent(manga.id)}`;
   return (
     <Link
-      href={`/manga/${encodeURIComponent(manga.id)}`}
+      href={resolvedHref}
       className={cn("group block", className)}
     >
       <div className="relative aspect-[2/3] overflow-hidden bg-mute">
