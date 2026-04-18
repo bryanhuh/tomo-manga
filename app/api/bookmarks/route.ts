@@ -3,10 +3,22 @@ import { auth } from "@/lib/auth";
 import { db, bookmarks } from "@/lib/db";
 import { eq, and } from "drizzle-orm";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const items = await db.select().from(bookmarks).where(eq(bookmarks.userId, session.user.id));
+
+  const { searchParams } = new URL(req.url);
+  const filterMangaId = searchParams.get("mangaId");
+  const filterChapterId = searchParams.get("chapterId");
+
+  const conditions = [eq(bookmarks.userId, session.user.id)];
+  if (filterMangaId) conditions.push(eq(bookmarks.mangaId, filterMangaId));
+  if (filterChapterId) conditions.push(eq(bookmarks.chapterId, filterChapterId));
+
+  const items = await db
+    .select()
+    .from(bookmarks)
+    .where(and(...conditions));
   return NextResponse.json(items);
 }
 
