@@ -3,6 +3,7 @@ import { proxyImg } from "@/lib/image-proxy";
 import { MangaGrid } from "@/components/manga/MangaGrid";
 import { SectionHeader } from "@/components/manga/SectionHeader";
 import { SearchFilters } from "@/components/manga/SearchFilters";
+import { RandomMangaButton } from "@/components/manga/RandomMangaButton";
 import type { MangaResult } from "@/lib/consumet/types";
 
 export type SortOption = "relevance" | "title-asc" | "title-desc";
@@ -66,7 +67,10 @@ export default async function SearchPage({ searchParams }: Props) {
     <div className="tomo-container py-10">
       <SectionHeader eyebrow={eyebrow} title={title} ruleBelow />
 
-      <SearchFilters currentSort={sortOption} currentGenre={genre} currentQ={q} />
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <SearchFilters currentSort={sortOption} currentGenre={genre} currentQ={q} />
+        <RandomMangaButton />
+      </div>
 
       <div className="mt-8">
         {!q && !genre && (
