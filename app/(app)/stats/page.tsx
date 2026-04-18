@@ -11,7 +11,7 @@ export const metadata = { title: "Stats" };
 
 function computeStreak(dayStrings: string[]): number {
   if (!dayStrings.length) return 0;
-  const sorted = [...new Set(dayStrings)].sort((a, b) => b.localeCompare(a));
+  const sorted = Array.from(new Set(dayStrings)).sort((a, b) => b.localeCompare(a));
   const today = new Date().toISOString().slice(0, 10);
   const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
   if (sorted[0] !== today && sorted[0] !== yesterday) return 0;

@@ -50,15 +50,15 @@ Feature roadmap for improving Tomo into a fuller manga reader experience.
 
 ## Polish / UX
 
-- [ ] Command palette (⌘K) — jump to manga, chapter, settings
-- [ ] Keyboard shortcut cheat-sheet modal (`?`)
-- [ ] Skeleton loaders for all async UI
-- [ ] Blurhash / LQIP placeholders on tiles
-- [ ] Reading stats page (pages/day, streak, most-read series)
-- [ ] Theme variants (paper, ink, sepia, OLED-black)
-- [ ] Toast system for actions (added to library, bookmarked, etc.)
-- [ ] Empty states with CTA on library/history/search
-- [ ] Error boundaries with retry
+- [x] Command palette (⌘K) — jump to manga, chapter, settings
+- [x] Keyboard shortcut cheat-sheet modal (`?`)
+- [x] Skeleton loaders for all async UI
+- [x] Blurhash / LQIP placeholders on tiles
+- [x] Reading stats page (streak, most-read series, chapters/series counts)
+- [x] Theme variants (paper, ink, sepia, OLED-black)
+- [x] Toast system for actions (added to library, bookmarked, etc.)
+- [x] Empty states with CTA on library/history/search/stats
+- [x] Error boundaries with retry
 
 ## Integrations
 
