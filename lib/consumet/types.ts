@@ -2,6 +2,7 @@ export interface MangaResult {
   id: string;
   title: string;
   image: string;
+  href?: string;
   headerForImage?: Record<string, string>;
   description?: string;
   status?: string;

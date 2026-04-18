@@ -8,10 +8,6 @@ import Link from "next/link";
 
 export const revalidate = 3600;
 
-function searchHref(m: MangaResult) {
-  return `/search?q=${encodeURIComponent(m.title)}`;
-}
-
 export default async function HomePage() {
   let trending: MangaResult[] = [];
   let popular: MangaResult[] = [];
@@ -21,8 +17,12 @@ export default async function HomePage() {
       getTrendingManga(),
       getPopularManga(),
     ]);
-    // proxy images
-    trending = trending.map((m) => ({ ...m, image: proxyImg(m.image) }));
+    // proxy images + bake search href for AniList trending items (no mangapill ID)
+    trending = trending.map((m) => ({
+      ...m,
+      image: proxyImg(m.image),
+      href: `/search?q=${encodeURIComponent(m.title)}`,
+    }));
     popular = popular.map((m) => ({ ...m, image: proxyImg(m.image) }));
   } catch {
     // Consumet not reachable
@@ -46,7 +46,7 @@ export default async function HomePage() {
         </div>
         {trending.length > 0 ? (
           <div className="mt-8">
-            <MangaCarousel items={trending} hrefFn={searchHref} />
+            <MangaCarousel items={trending} />
           </div>
         ) : (
           <div className="mt-8 py-12 border border-mute flex flex-col items-center justify-center gap-3 text-center">
@@ -86,11 +86,7 @@ export default async function HomePage() {
             ruleAbove
           />
           <div className="mt-6">
-            <MangaGrid
-              manga={trending.slice(0, 12)}
-              priorityCount={0}
-              hrefFn={searchHref}
-            />
+            <MangaGrid manga={trending.slice(0, 12)} priorityCount={0} />
           </div>
         </section>
       )}

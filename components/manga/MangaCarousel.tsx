@@ -7,10 +7,9 @@ import type { MangaResult } from "@/lib/consumet/types";
 
 interface Props {
   items: MangaResult[];
-  hrefFn?: (m: MangaResult) => string;
 }
 
-export function MangaCarousel({ items, hrefFn }: Props) {
+export function MangaCarousel({ items }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   const scroll = (dir: "left" | "right") => {
@@ -28,7 +27,7 @@ export function MangaCarousel({ items, hrefFn }: Props) {
       >
         {items.map((m, i) => (
           <div key={m.id} className="w-[160px] md:w-[180px] flex-none snap-start">
-            <MangaTile manga={m} priority={i < 4} href={hrefFn?.(m)} />
+            <MangaTile manga={m} priority={i < 4} />
           </div>
         ))}
       </div>

@@ -11,7 +11,7 @@ interface Props {
 }
 
 export function MangaTile({ manga, priority, className, href }: Props) {
-  const resolvedHref = href ?? `/manga/${encodeURIComponent(manga.id)}`;
+  const resolvedHref = href ?? manga.href ?? `/manga/${encodeURIComponent(manga.id)}`;
   return (
     <Link
       href={resolvedHref}
