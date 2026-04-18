@@ -3,6 +3,10 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { MangaResult } from "@/lib/consumet/types";
 
+// 1×1 gray GIF — shown while the real cover loads
+const BLUR_DATA =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
+
 interface Props {
   manga: MangaResult;
   priority?: boolean;
@@ -26,6 +30,8 @@ export function MangaTile({ manga, priority, className, href }: Props) {
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             priority={priority}
+            placeholder="blur"
+            blurDataURL={BLUR_DATA}
           />
         ) : (
           <div className="w-full h-full bg-mute" />
