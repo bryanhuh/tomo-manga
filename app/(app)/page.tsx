@@ -4,6 +4,9 @@ import { SectionHeader } from "@/components/manga/SectionHeader";
 import { MangaCarousel } from "@/components/manga/MangaCarousel";
 import { MangaGrid } from "@/components/manga/MangaGrid";
 import type { MangaResult } from "@/lib/consumet/types";
+import { auth } from "@/lib/auth";
+import { db, readingHistory } from "@/lib/db";
+import { eq, desc } from "drizzle-orm";
 import Link from "next/link";
 
 export const revalidate = 3600;
@@ -24,12 +27,62 @@ export default async function HomePage() {
     // Consumet unreachable
   }
 
+  // "Continue reading" rail — latest chapter per manga for authenticated user
+  let continueItems: MangaResult[] = [];
+  try {
+    const session = await auth();
+    if (session?.user?.id) {
+      const rows = await db
+        .select()
+        .from(readingHistory)
+        .where(eq(readingHistory.userId, session.user.id))
+        .orderBy(desc(readingHistory.lastReadAt))
+        .limit(50);
+
+      const seen = new Set<string>();
+      continueItems = rows
+        .filter((r) => {
+          if (seen.has(r.mangaId)) return false;
+          seen.add(r.mangaId);
+          return true;
+        })
+        .slice(0, 15)
+        .map((r) => ({
+          id: r.mangaId,
+          title: r.mangaTitle,
+          image: proxyImg(r.coverUrl ?? ""),
+          href: `/read/${encodeURIComponent(r.mangaId)}/${encodeURIComponent(r.chapterId)}`,
+        }));
+    }
+  } catch {
+    // DB not connected
+  }
+
   const today = new Date()
     .toLocaleDateString("en-US", { day: "2-digit", month: "long", year: "numeric" })
     .toUpperCase();
 
   return (
     <div className="tomo-container py-10 space-y-16">
+      {/* Continue reading */}
+      {continueItems.length > 0 && (
+        <section>
+          <SectionHeader
+            eyebrow="Pick up where you left off"
+            title="Continue Reading"
+            ruleAbove
+            action={
+              <Link href="/history" className="eyebrow hover:text-ink transition-colors">
+                All history →
+              </Link>
+            }
+          />
+          <div className="mt-6">
+            <MangaCarousel items={continueItems} />
+          </div>
+        </section>
+      )}
+
       {/* Hero */}
       <section>
         <div className="border-t border-ink pt-6">
