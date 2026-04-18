@@ -1,11 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { db, readingHistory } from "@/lib/db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const session = await auth();
   if (!session?.user?.id) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const { searchParams } = new URL(req.url);
+  const filterMangaId = searchParams.get("mangaId");
+  const filterChapterId = searchParams.get("chapterId");
+
+  if (filterMangaId && filterChapterId) {
+    const [item] = await db
+      .select()
+      .from(readingHistory)
+      .where(
+        and(
+          eq(readingHistory.userId, session.user.id),
+          eq(readingHistory.mangaId, filterMangaId),
+          eq(readingHistory.chapterId, filterChapterId),
+        )
+      )
+      .limit(1);
+    return NextResponse.json(item ?? null);
+  }
+
   const items = await db
     .select()
     .from(readingHistory)
