@@ -21,14 +21,14 @@ Feature roadmap for improving Tomo into a fuller manga reader experience.
 
 ## Library
 
-- [ ] Collections / tags ("Reading", "Completed", "On Hold", "Dropped", "Plan to Read")
-- [ ] Custom sort (title, last updated, last read, date added, rating)
-- [ ] Unread chapter badge on tiles
-- [ ] New-chapter notifications
-- [ ] Bulk actions (mark read, move collection, remove)
-- [ ] CSV / JSON import-export
-- [ ] MAL / AniList sync (optional, scoped)
-- [ ] Mihon / Tachiyomi backup import
+- [x] Collections / tags ("Reading", "Completed", "On Hold", "Dropped", "Plan to Read")
+- [x] Custom sort (title, date added newest/oldest, title A–Z/Z–A)
+- [x] Unread chapter badge on tiles (totalChapters vs chaptersRead from history)
+- [ ] New-chapter notifications (requires background jobs / web push — deferred)
+- [x] Bulk actions (move collection, remove)
+- [x] CSV / JSON import-export
+- [ ] MAL / AniList sync (optional, scoped — deferred)
+- [ ] Mihon / Tachiyomi backup import (deferred)
 
 ## Discovery
 
